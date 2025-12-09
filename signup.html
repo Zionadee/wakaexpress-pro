@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up — WakaExpress</title>
+    <meta name="description" content="Create your WakaExpress account">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-xl);
+            position: relative;
+        }
+
+        .auth-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1000px;
+            width: 100%;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-visual {
+            background: linear-gradient(135deg, var(--orange-500), var(--orange-400));
+            padding: var(--space-3xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-visual::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .auth-visual::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 250px;
+            height: 250px;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+        }
+
+        .auth-visual-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-visual h2 {
+            color: var(--white);
+            font-size: 2.5rem;
+            margin-bottom: var(--space-lg);
+            line-height: 1.2;
+        }
+
+        .auth-visual p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: var(--space-2xl);
+        }
+
+        .auth-stats {
+            display: flex;
+            gap: var(--space-xl);
+        }
+
+        .auth-stat {
+            text-align: center;
+        }
+
+        .auth-stat-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .auth-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: var(--space-xs);
+        }
+
+        .auth-form-section {
+            padding: var(--space-2xl) var(--space-3xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-header {
+            margin-bottom: var(--space-xl);
+        }
+
+        .auth-header .logo {
+            margin-bottom: var(--space-lg);
+            display: inline-flex;
+        }
+
+        .auth-header h1 {
+            font-size: 1.75rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .auth-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            padding: var(--space-md) var(--space-lg);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all var(--transition-base);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--green-500);
+            box-shadow: 0 0 0 4px rgba(0, 168, 89, 0.1);
+        }
+
+        .form-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .phone-input-group {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .country-code {
+            width: 90px;
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .form-checkbox input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--green-500);
+            cursor: pointer;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .form-checkbox a {
+            color: var(--green-500);
+            text-decoration: none;
+        }
+
+        .form-checkbox a:hover {
+            text-decoration: underline;
+        }
+
+        .auth-submit {
+            margin-top: var(--space-md);
+        }
+
+        .auth-submit .btn {
+            width: 100%;
+            padding: var(--space-lg);
+            font-size: 1rem;
+        }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .social-login {
+            display: flex;
+            gap: var(--space-md);
+        }
+
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md);
+            border: 2px solid var(--border-color);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .social-btn:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-tertiary);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: var(--space-lg);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .auth-footer a {
+            color: var(--green-500);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            position: absolute;
+            top: var(--space-xl);
+            left: var(--space-xl);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color var(--transition-base);
+            z-index: 10;
+        }
+
+        .back-home:hover {
+            color: var(--text-primary);
+        }
+
+        .user-type-toggle {
+            display: flex;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            padding: 4px;
+            margin-bottom: var(--space-md);
+        }
+
+        .user-type-btn {
+            flex: 1;
+            padding: var(--space-sm) var(--space-md);
+            border: none;
+            background: transparent;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-base);
+        }
+
+        .user-type-btn.active {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        @media (max-width: 900px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 480px;
+            }
+
+            .auth-visual {
+                display: none;
+            }
+
+            .auth-form-section {
+                padding: var(--space-2xl);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .auth-page {
+                padding: var(--space-md);
+            }
+
+            .auth-form-section {
+                padding: var(--space-xl);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .social-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <a href="index.html" class="back-home">← Back to home</a>
+
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-visual">
+                <div class="auth-visual-content">
+                    <h2>Join the Waka Movement</h2>
+                    <p>Create an account and start enjoying safe, affordable rides across Nigeria.</p>
+                    <div class="auth-stats">
+                        <div class="auth-stat">
+                            <div class="auth-stat-number">500K+</div>
+                            <div class="auth-stat-label">Happy Riders</div>
+                        </div>
+                        <div class="auth-stat">
+                            <div class="auth-stat-number">15K+</div>
+                            <div class="auth-stat-label">Drivers</div>
+                        </div>
+                        <div class="auth-stat">
+                            <div class="auth-stat-number">50+</div>
+                            <div class="auth-stat-label">Cities</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-form-section">
+                <div class="auth-header">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon">🚀</div>
+                        <span class="logo-text">WakaExpress</span>
+                    </a>
+                    <h1>Create your account</h1>
+                    <p>Start your journey with WakaExpress</p>
+                </div>
+
+                <div class="user-type-toggle">
+                    <button class="user-type-btn active" onclick="switchUserType(this, 'rider')">🚗 Rider</button>
+                    <button class="user-type-btn" onclick="switchUserType(this, 'driver')">🚘 Driver</button>
+                </div>
+
+                <form class="auth-form" onsubmit="handleSignup(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-input" placeholder="Chidi" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-input" placeholder="Okonkwo" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <div class="phone-input-group">
+                            <input type="text" class="form-input country-code" value="+234" readonly>
+                            <input type="tel" id="phone" class="form-input" placeholder="801 234 5678" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Create a strong password" required>
+                    </div>
+
+                    <label class="form-checkbox">
+                        <input type="checkbox" required>
+                        <span>I agree to WakaExpress's <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                    </label>
+
+                    <div class="auth-submit">
+                        <button type="submit" class="btn btn-primary">Create Account</button>
+                    </div>
+                </form>
+
+                <div class="auth-divider">or sign up with</div>
+
+                <div class="social-login">
+                    <button class="social-btn">
+                        <span>📱</span>
+                        Google
+                    </button>
+                    <button class="social-btn">
+                        <span>🍎</span>
+                        Apple
+                    </button>
+                </div>
+
+                <div class="auth-footer">
+                    Already have an account? <a href="login.html">Log in</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function handleSignup(e) {
+            e.preventDefault();
+            // Add your signup logic here
+            alert('Signup functionality would connect to your backend here!');
+        }
+
+        function switchUserType(btn, type) {
+            document.querySelectorAll('.user-type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            // You can add logic here to show/hide driver-specific fields
+        }
+
+        // Load saved theme
+        (function() {
+            const saved = localStorage.getItem('wakaexpress-theme');
+            if (saved === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</body>
+</html>
